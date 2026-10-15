@@ -1,107 +1,199 @@
-v<!doctype html>
+
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Web Engineering Lab</title>
-    <link rel="stylesheet" href="styles.cs" />
-  </head>
-  <body>
-    
-    <a href="#main" class="nav-link">Skip to main content</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Engineering Lab 04</title>
+    <link rel="stylesheet" href="styles.cs">
+    <script type="module" src="main.js"></script>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Task 1: Header -->
     <header>
-      <h1 id="greeting"></h1>
-      <nav>
-        <ul>
-          <li><a href="#schedule" aria-current="location">office hours</a></li>
-          <li><a href="#feedback">send feedback</a></li>
-          <figcaption class="text-muted">
-    Your caption here
-</figcaption>
-          
-        </ul>
-      </nav>
+        <h1 id="greeting">Hello, Noor!</h1>
+
+        <!-- Task 2: Navigation -->
+        <nav aria-label="Main">
+            <ul>
+                <li>
+                    <a href="#schedule" class="nav-link" aria-current="location">
+                        Office Hours
+                    </a>
+                </li>
+                <li>
+                    <a href="#feedback" class="nav-link">Send Feedback</a>
+                </li>
+            </ul>
+        </nav>
     </header>
 
-    <main id="main">
-      <section id="schedule">
-        <h2>Office Hours</h2>
-        <table>
-          <caption>
-            Weekly office hours
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Day</th>
-              <th scope="col">Time</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Monday</td>
-              <td>
-                <time datetime="10:00">10:00</time>–<time datetime="11:00">11:00</time>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+    <main id="main-content">
+        <!-- Task 4: Schedule grid -->
+        <section id="schedule" aria-labelledby="schedule-heading">
+            <h2 id="schedule-heading" class="span-all">Office Hours</h2>
 
-        <figure>
-          <svg role="img" aria-labelledby="pin-title" width="24" height="24" viewBox="0 0 24 24">
-            <title id="pin-title">Location pin</title>
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="#0b3d91"/>
-          </svg>
-          <figcaption>All office hours are held in Room 214.</figcaption>
-        </figure>
-      </section>
+            <table>
+                <caption>Weekly office hours</caption>
 
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="3" fill="#current color" />
-      </svg>
+                <thead>
+                    <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Time</th>
+                        <!-- Task 7: Book column -->
+                        <th scope="col">Book</th>
+                    </tr>
+                </thead>
 
-      <section id="feedback">
-        <h2>Send Feedback</h2>
-        <form>
-          <label for="name">Name:</label>
-          <input
-            type="text"
-            name="name"
-            id="name"
-            required
-          />
+                <tbody>
+                    <tr>
+                        <th scope="row">Monday</th>
+                        <td>
+                            <time datetime="09:00">9:00</time>–
+                            <time datetime="10:00">10:00</time>
+                        </td>
+                        <td>
+                            <button type="button" data-day="Monday">Book</button>
+                        </td>
+                    </tr>
 
-          <label for="email">Email:</label>
-          <input
-            type="email"
-            name="email"
-            id="email"
-            required
-            aria-describedby="email-hint"
-          />
-          <span id="email-hint">We will only use this to reply to you.</span>
+                    <tr>
+                        <th scope="row">Wednesday</th>
+                        <td>
+                            <time datetime="11:00">11:00</time>–
+                            <time datetime="12:30">12:30</time>
+                        </td>
+                        <td>
+                            <button type="button" data-day="Wednesday">Book</button>
+                        </td>
+                    </tr>
 
-          <fieldset>
-            <legend>Topic</legend>
-            <label>
-              <input type="radio" name="topic" value="general" checked />
-              General Inquiry
-            </label>
-            <label>
-              <input type="radio" name="topic" value="lab" />
-              Lab Question
-            </label>
-          </fieldset>
+                    <tr>
+                        <th scope="row">Friday</th>
+                        <td>
+                            <time datetime="13:00">1:00</time>–
+                            <time datetime="14:00">2:00</time>
+                        </td>
+                        <td>
+                            <button type="button" data-day="Friday">Book</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
 
-          <label for="message">Message</label>
-          <textarea id="message" name="message" required></textarea>
-          <button type="submit">Submit</button>
-        </form>
-      </section>
+            <!-- Task 7: Live booking status -->
+            <p id="booking-status" class="span-all" role="status" aria-live="polite">
+                No sessions booked yet.
+            </p>
+
+            <!-- Task 3: Figure Flexbox -->
+            <figure>
+                <svg
+                    role="img"
+                    aria-labelledby="pin-title"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                >
+                    <title id="pin-title">Location pin</title>
+                    <path
+                        d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
+                        fill="#0b3d91"
+                    />
+                </svg>
+
+                <figcaption>
+                    All office hours are held in Room 214.
+                </figcaption>
+            </figure>
+        </section>
+
+        <svg
+            aria-hidden="true"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            class="divider"
+        >
+            <circle cx="12" cy="12" r="3" fill="#0b3d91"/>
+        </svg>
+
+        <!-- Task 5: Form grid -->
+        <section id="feedback" aria-labelledby="feedback-heading">
+            <h2 id="feedback-heading">Send Feedback</h2>
+
+            <form id="feedback-form" action="#" method="post">
+                <p class="field">
+                    <label for="name">Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        autocomplete="name"
+                        required
+                    >
+                </p>
+
+                <p class="field">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        required
+                        aria-describedby="email-hint"
+                    >
+                    <span id="email-hint">
+                        We will only use this to reply to you.
+                    </span>
+                </p>
+
+                <fieldset>
+                    <legend>Topic</legend>
+
+                    <div class="radio">
+                        <input
+                            type="radio"
+                            id="topic-lab"
+                            name="topic"
+                            value="lab-content"
+                            checked
+                        >
+                        <label for="topic-lab">Lab content</label>
+                    </div>
+
+                    <div class="radio">
+                        <input
+                            type="radio"
+                            id="topic-other"
+                            name="topic"
+                            value="other"
+                        >
+                        <label for="topic-other">Something else</label>
+                    </div>
+                </fieldset>
+
+                <p class="field span-all">
+                    <label for="message">Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        required
+                    ></textarea>
+                </p>
+
+                <button type="submit">Send</button>
+            </form>
+        </section>
     </main>
 
     <footer>
-      <address>Contact me: faisalnoorulain7@gmail.com</address>
+        <address>Contact your instructor for help.</address>
     </footer>
-    <script type="module" src="script.js"></script>
-  </body>
+</body>
 </html>

@@ -1,197 +1,255 @@
-@layer reset, base, components, utilities;
-@layer reset {
-    *,
-    *::before,
-    *::after {
-        box-sizing: border-box;
-    }
 
-    body,
-    h1,
-    h2,
-    p,
-    figure {
-        margin: 0;
-    }
-}
-@layer reset, base, components, utilities;
-
-
- =========================
-   RESET LAYER
-   ========================= 
-@layer reset {
-    *,
-    *::before,
-    *::after {
-        box-sizing: border-box;
-    }
-
-    body,
-    h1,
-    h2,
-    p,
-    figure {
-        margin: 0;
-    }
+/* General reset */
+* {
+    box-sizing: border-box;
 }
 
-
-/* =========================
-   BASE LAYER
-   ========================= */
-@layer base {
-
-    :root {
-        --space: 1rem;
-        --color-bg: #f4f9ff;
-        --color-text: #1b222b;
-        --color-accent: #0050b5;
-    }
-
-    body {
-        font-family: system-ui, sans-serif;
-        line-height: 1.5;
-        color: var(--color-text);
-        background: var(--color-bg);
-        padding: var(--space);
-    }
-
-    input,
-    textarea,
-    button {
-        font: inherit;
-    }
-
-    /* TASK 8 EXPERIMENT */
-    #schedule-heading {
-        color: crimson;
-    }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #222;
+    background-color: #f4f6f8;
 }
 
-
-/* =========================
-   COMPONENTS LAYER
-   ========================= */
-@layer components {
-
-    /* TASK 8 EXPERIMENT */
-    h2 {
-        color: var(--color-accent);
-    }
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    padding: 10px;
+    background: #17365d;
+    color: white;
+    z-index: 10;
 }
 
-
-/* =========================
-   UTILITIES LAYER
-   ========================= */
-@layer utilities {
-
-    .text-muted {
-        color: #47596d;
-    }
-}
-@layer base {
-
-    :root {
-        color-scheme: light dark;
-
-        --space: 1rem;
-
-        --color-bg:
-            light-dark(
-                oklch(98% 0.01 255),
-                oklch(20% 0.02 255)
-            );
-
-        --color-text:
-            light-dark(
-                oklch(25% 0.02 255),
-                oklch(94% 0.01 255)
-            );
-
-        --color-accent:
-            light-dark(
-                oklch(45% 0.18 255),
-                oklch(75% 0.12 255)
-            );
-
-        --color-surface:
-            color-mix(
-                in oklch,
-                var(--color-bg) 92%,
-                var(--color-accent)
-            );
-
-        --color-border:
-            color-mix(
-                in oklch,
-                var(--color-text) 55%,
-                var(--color-bg)
-            );
-    }
-
-
-    body {
-        font-family: system-ui, sans-serif;
-        line-height: 1.5;
-
-        color: var(--color-text);
-        background: var(--color-bg);
-
-        padding: var(--space);
-    }
-
-
-    input,
-    textarea,
-    button {
-        font: inherit;
-    }
+.skip-link:focus {
+    top: 10px;
 }
 
-
-@layer components {
-
-    /* Submit Button */
-    button[type="submit"] {
-        color: var(--color-bg);
-        background: var(--color-accent);
-
-        border: 0;
-        padding: 0.6rem 1rem;
-
-        cursor: pointer;
-    }
-
-
-    /* Submit Button Hover */
-    button[type="submit"]:hover {
-        background: color-mix(
-            in oklch,
-            var(--color-accent),
-            black 15%
-        );
-    }
-
-
-    /* SVG Icons */
-    svg {
-        color: var(--color-accent);
-    }
+/* Task 1: Header Flexbox */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 20px;
+    background-color: #17365d;
+    color: white;
 }
 
-
-@layer utilities {
-
-    .text-muted {
-        color: color-mix(
-            in oklch,
-            var(--color-text) 65%,
-            var(--color-bg)
-            svg {
-    color: var(--color-accent);
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
 }
-        );
+
+/* Task 2: Navigation Flexbox */
+nav ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Main content */
+main {
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 20px;
+}
+
+section {
+    margin-block-end: 2rem;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+}
+
+h2 {
+    margin-block-start: 0;
+    color: #17365d;
+}
+
+/* Task 4: Schedule two-column Grid */
+#schedule {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+}
+
+.span-all {
+    grid-column: 1 / -1;
+}
+
+/* Table */
+#schedule table {
+    grid-column: 1 / -1;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#schedule caption {
+    padding: 8px;
+    font-weight: bold;
+    text-align: left;
+}
+
+#schedule th,
+#schedule td {
+    padding: 12px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+#schedule thead {
+    background-color: #17365d;
+    color: white;
+}
+
+/* Task 3: Figure Flexbox */
+figure {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0;
+    padding: 15px;
+    background-color: #e8eef6;
+    border-radius: 6px;
+}
+
+figure svg {
+    flex-shrink: 0;
+}
+
+/* Divider */
+.divider {
+    display: block;
+    margin: 1rem auto;
+}
+
+/* Task 5: Form two-column Grid */
+#feedback-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+#feedback-form fieldset {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.radio {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+input,
+textarea,
+button {
+    font: inherit;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #999;
+    border-radius: 5px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 5px;
+    background-color: #17365d;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover,
+button:focus-visible {
+    background-color: #28558a;
+}
+
+/* Task 9: Selected booking button */
+#schedule button.selected {
+    background-color: #218838;
+    outline: 3px solid #b7e4c7;
+}
+
+/* Booking status */
+#booking-status {
+    margin: 0;
+    font-weight: bold;
+    color: #17365d;
+}
+
+/* Footer */
+footer {
+    padding: 20px;
+    text-align: center;
+    background-color: #17365d;
+    color: white;
+}
+
+/* Task 6: Responsive single-column layouts */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #schedule,
+    #feedback-form {
+        grid-template-columns: 1fr;
+    }
+
+    #schedule > *,
+    #feedback-form > *,
+    #feedback-form fieldset {
+        grid-column: 1 / -1;
+    }
+
+    nav ul {
+        gap: 1rem;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    section {
+        padding: 15px;
     }
 }
