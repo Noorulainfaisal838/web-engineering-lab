@@ -2,22 +2,32 @@
   "name": "web-engineering-lab",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
-  "directories": {
-    "test": "test"
-  },
+  "main": "main.js",
   "scripts": {
-    "test": "node --test",
-    "lint": "eslint .",
-    "format": "prettier --write ."
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "dev": "next dev",
+    "start": "next start",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "eslint": "^10.11.0",
-    "prettier": "^3.9.9",
-    "serve": "^14.2.6",
-    "server": "^0.0.3"
-  }
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "drizzle-orm": "^0.45.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "type": "module"
 }
